@@ -2,6 +2,12 @@
 
 API REST para el sistema de control de presupuestos, categorizacion de gastos y analisis financiero. Desarrollada con arquitectura hexagonal y autenticacion JWT.
 
+## Demostracion en Linea del Frontend
+
+- Despliegue Frontend en Netlify: https://budget-tracker-b.netlify.app/login
+
+Nota sobre el entorno: El frontend se encuentra desplegado en Netlify como demostracion interactiva de la interfaz. La API Backend se ejecuta en entorno local junto con la base de datos PostgreSQL para procesar la autenticacion JWT y la persistencia de datos.
+
 ## Repositorios del Proyecto
 
 - Repositorio Backend: https://github.com/Jorgito-cc/budget-tracker-api.git
