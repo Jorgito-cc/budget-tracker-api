@@ -5,6 +5,7 @@ import budgetRoutes from "./infrastructure/http/routes/budget.routes";
 import categoryRoutes from "./infrastructure/http/routes/category.routes";
 import expenseRoutes from "./infrastructure/http/routes/expense.routes";
 import { errorHandler } from "./infrastructure/http/middlewares/errorHandler";
+import { setupSwagger } from "./infrastructure/http/swagger";
 
 export const createApp = (): Application => {
   const app = express();
@@ -19,6 +20,9 @@ export const createApp = (): Application => {
   );
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
+
+  // Swagger Documentation
+  setupSwagger(app);
 
   // Routes
   app.use("/api/auth", authRoutes);

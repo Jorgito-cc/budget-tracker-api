@@ -3,6 +3,8 @@ import { AuthRequest } from "../middlewares/authMiddleware";
 import { CreateBudget } from "../../../application/use-cases/budget/CreateBudget";
 import { UpdateBudget } from "../../../application/use-cases/budget/UpdateBudget";
 import { GetBudgetSummary } from "../../../application/use-cases/budget/GetBudgetSummary";
+import { ListBudgets } from "../../../application/use-cases/budget/ListBudgets";
+import { ListActiveBudgets } from "../../../application/use-cases/budget/ListActiveBudgets";
 import { PrismaBudgetRepository } from "../../database/repositories/PrismaBudgetRepository";
 import { PrismaExpenseRepository } from "../../database/repositories/PrismaExpenseRepository";
 
@@ -11,6 +13,11 @@ const expenseRepository = new PrismaExpenseRepository();
 const createBudget = new CreateBudget(budgetRepository);
 const updateBudget = new UpdateBudget(budgetRepository);
 const getBudgetSummary = new GetBudgetSummary(
+  budgetRepository,
+  expenseRepository,
+);
+const listBudgets = new ListBudgets(budgetRepository, expenseRepository);
+const listActiveBudgets = new ListActiveBudgets(
   budgetRepository,
   expenseRepository,
 );
@@ -40,7 +47,7 @@ export class BudgetController {
   async getAll(req: AuthRequest, res: Response): Promise<void> {
     try {
       const userId = req.userId!;
-      const budgets = await budgetRepository.findByUserId(userId);
+      const budgets = await listBudgets.execute(userId);
       res.json(budgets);
     } catch (error: any) {
       res.status(500).json({ error: error.message });
@@ -50,7 +57,7 @@ export class BudgetController {
   async getAllActive(req: AuthRequest, res: Response): Promise<void> {
     try {
       const userId = req.userId!;
-      const budgets = await budgetRepository.findActiveBudgetsByUserId(userId);
+      const budgets = await listActiveBudgets.execute(userId);
       res.json(budgets);
     } catch (error: any) {
       res.status(500).json({ error: error.message });
